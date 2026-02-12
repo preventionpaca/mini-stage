@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mini-stage — Bilan professeur</title>
+  <link rel="stylesheet" href="./bilan.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="card">
+      <h1>Mini-stage — Bilan professeur</h1>
+      <p class="muted">
+        Merci de compléter ce bilan. L’accès est protégé par le <b>code</b> (date de naissance du professeur au format <b>JJMMAAAA</b>).
+      </p>
+    </header>
+
+    <section class="card" id="infoBox">
+      <div class="grid2">
+        <div>
+          <div class="label">Élève</div>
+          <div class="value" id="vEleve">—</div>
+        </div>
+        <div>
+          <div class="label">Filière / mini-stage</div>
+          <div class="value" id="vFiliere">—</div>
+        </div>
+        <div>
+          <div class="label">Créneau</div>
+          <div class="value" id="vCreneau">—</div>
+        </div>
+        <div>
+          <div class="label">Salle / prof</div>
+          <div class="value" id="vSalleProf">—</div>
+        </div>
+      </div>
+      <p class="muted tiny" id="vSid">SID: —</p>
+    </section>
+
+    <section class="card">
+      <h2>Déverrouillage</h2>
+      <div class="row">
+        <label class="label" for="codeDob">Code (JJMMAAAA)</label>
+        <input id="codeDob" type="password" inputmode="numeric" autocomplete="one-time-code" placeholder="ex : 12031978" />
+        <button id="btnUnlock" type="button">Déverrouiller</button>
+      </div>
+      <p class="error" id="unlockError" hidden>Code incorrect.</p>
+      <p class="ok" id="unlockOk" hidden>Accès autorisé. Vous pouvez remplir le bilan.</p>
+    </section>
+
+    <!-- IMPORTANT : on poste directement vers l’URL du WebApp (pas de fetch => pas de CORS) -->
+    <form class="card" id="bilanForm" method="POST">
+      <h2>Bilan</h2>
+
+      <input type="hidden" name="sid" id="sidField" />
+      <input type="hidden" name="code" id="codeField" />
+      <input type="hidden" name="type" value="PROF" />
+
+      <div class="field">
+        <label class="label">Assiduité / ponctualité</label>
+        <select name="assiduite" required>
+          <option value="" selected disabled>Choisir…</option>
+          <option>Très satisfaisant</option>
+          <option>Satisfaisant</option>
+          <option>À améliorer</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="label">Comportement / attitude</label>
+        <select name="attitude" required>
+          <option value="" selected disabled>Choisir…</option>
+          <option>Très satisfaisant</option>
+          <option>Satisfaisant</option>
+          <option>À améliorer</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="label">Intérêt pour la filière</label>
+        <select name="interet" required>
+          <option value="" selected disabled>Choisir…</option>
+          <option>Très motivé</option>
+          <option>Motivé</option>
+          <option>Hésitant</option>
+          <option>Peu motivé</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label class="label">Observations (points forts / points à travailler)</label>
+        <textarea name="observations" rows="6" placeholder="Écrire ici…" required></textarea>
+      </div>
+
+      <div class="field">
+        <label class="label">Avis global</label>
+        <select name="avis_global" required>
+          <option value="" selected disabled>Choisir…</option>
+          <option>Avis favorable</option>
+          <option>Avis réservé</option>
+          <option>Avis défavorable</option>
+        </select>
+      </div>
+
+      <div class="row right">
+        <button id="btnSubmit" type="submit">Envoyer le bilan</button>
+      </div>
+
+      <p class="muted tiny">
+        En envoyant, vous validez l’exactitude des informations transmises.
+      </p>
+    </form>
+
+    <footer class="muted tiny center">
+      Portail Prévention PACA — Mini-stages
+    </footer>
+  </main>
+
+  <script src="./bilan.js"></script>
+</body>
+</html>
